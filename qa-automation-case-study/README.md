@@ -237,7 +237,7 @@ Framework functionality, reporting, fixtures, API automation, and integration lo
 
 ### Test Execution
 
-![Test Execution](./screenshots/test_execution.png)
+![Test Execution](C:\Users\Viraj\Downloads\qa-automation-case-study\qa-automation-case-study\screenshots\test_execution.png.png)
 
 ## What Was Validated
 
