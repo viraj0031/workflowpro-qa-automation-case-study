@@ -1,0 +1,37 @@
+{
+  "tenant1_admin": {
+    "email": "admin@company1.com",
+    "password": "password123",
+    "tenant_id": "company1",
+    "role": "Admin",
+    "requires_2fa": false
+  },
+  "tenant1_manager": {
+    "email": "manager@company1.com",
+    "password": "password123",
+    "tenant_id": "company1",
+    "role": "Manager",
+    "requires_2fa": false
+  },
+  "tenant1_employee_2fa": {
+    "email": "employee@company1.com",
+    "password": "password123",
+    "tenant_id": "company1",
+    "role": "Employee",
+    "requires_2fa": true
+  },
+  "tenant2_admin": {
+    "email": "user@company2.com",
+    "password": "password123",
+    "tenant_id": "company2",
+    "role": "Admin",
+    "requires_2fa": false
+  },
+  "invalid_user": {
+    "email": "nonexistent@company1.com",
+    "password": "wrongpassword",
+    "tenant_id": "company1",
+    "role": null,
+    "requires_2fa": false
+  }
+}

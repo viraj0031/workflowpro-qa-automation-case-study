@@ -1,0 +1,12 @@
+{
+  "tenant1": {
+    "tenant_id": "company1",
+    "display_name": "Company1",
+    "base_url_env_var": "BASE_URL_TENANT1"
+  },
+  "tenant2": {
+    "tenant_id": "company2",
+    "display_name": "Company2",
+    "base_url_env_var": "BASE_URL_TENANT2"
+  }
+}

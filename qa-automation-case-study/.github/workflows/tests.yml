@@ -1,0 +1,98 @@
+name: QA Automation Suite
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *"   # nightly full regression
+
+jobs:
+  api-tests:
+    name: API Tests (fast signal, runs first)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest tests/api -m api --html=reports/api-report.html --self-contained-html
+        env:
+          MOCK_MODE: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: api-test-reports
+          path: reports/
+
+  ui-tests:
+    name: UI Tests (${{ matrix.browser }})
+    needs: api-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps ${{ matrix.browser }}
+      - run: >
+          pytest tests/ui -m ui --browser=${{ matrix.browser }}
+          -n auto
+          --html=reports/ui-report-${{ matrix.browser }}.html --self-contained-html
+        env:
+          MOCK_MODE: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-test-reports-${{ matrix.browser }}
+          path: |
+            reports/
+            screenshots/
+
+  integration-tests:
+    name: Integration Tests (API + UI + Mobile + Tenant Isolation)
+    needs: [api-tests, ui-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - run: >
+          pytest tests/integration -m integration
+          --html=reports/integration-report.html --self-contained-html
+        env:
+          MOCK_MODE: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: integration-test-reports
+          path: |
+            reports/
+            screenshots/
+
+  browserstack-smoke:
+    name: BrowserStack Real-Device Smoke (release gate only)
+    if: github.ref == 'refs/heads/main'
+    needs: integration-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: pytest tests/ui tests/integration -m smoke --browserstack
+        env:
+          MOCK_MODE: "true"
+          USE_BROWSERSTACK: "true"
+          BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}

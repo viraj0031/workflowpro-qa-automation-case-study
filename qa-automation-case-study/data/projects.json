@@ -1,0 +1,40 @@
+{
+  "valid_project": {
+    "name": "QA Automation Rollout",
+    "description": "Rollout of the new Playwright-based automation framework.",
+    "team_members": ["admin@company1.com", "manager@company1.com"]
+  },
+  "boundary_min_name": {
+    "name": "A",
+    "description": "Single-character name boundary case.",
+    "team_members": []
+  },
+  "boundary_max_name_200": {
+    "name": "P",
+    "description": "Name at the assumed 200-character max length boundary.",
+    "team_members": [],
+    "_note": "Test builds the actual 200-char string at runtime: 'P' * 200"
+  },
+  "boundary_over_max_name_201": {
+    "name": "P",
+    "description": "Name one character over the assumed max — expects validation error.",
+    "team_members": [],
+    "_note": "Test builds the actual 201-char string at runtime: 'P' * 201"
+  },
+  "empty_name_invalid": {
+    "name": "",
+    "description": "Missing required name field — expects 422 validation error.",
+    "team_members": []
+  },
+  "large_team_boundary": {
+    "name": "Large Team Boundary Project",
+    "description": "Project with a large team_members array to test list rendering limits.",
+    "team_members_count": 250,
+    "_note": "Test generates 250 synthetic member emails at runtime"
+  },
+  "special_characters_name": {
+    "name": "Q4 Rollout — \"Phase 2\" <Beta> & More 🚀",
+    "description": "Name containing unicode, emoji, quotes, angle brackets — XSS/encoding edge case.",
+    "team_members": []
+  }
+}

@@ -1,0 +1,13 @@
+playwright==1.47.0
+pytest==8.3.3
+pytest-playwright==0.5.2
+pytest-html==4.1.1
+pytest-json-report==1.5.0
+pytest-xdist==3.6.1
+pytest-rerunfailures==14.0
+pytest-base-url==2.1.0
+requests==2.32.3
+python-dotenv==1.0.1
+faker==28.4.1
+responses==0.25.3
+jsonschema==4.23.0
