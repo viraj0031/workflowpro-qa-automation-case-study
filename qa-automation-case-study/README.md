@@ -205,3 +205,50 @@ See the bottom of `TEST_PLAN.md` for prepared talking points on: flaky-test
 prevention strategy, framework scalability, multi-tenant test data
 management, BrowserStack cost optimization, CI/CD parallelization, and
 monitoring/reporting for the automation suite long-term.
+
+## 9. Test Execution Results
+
+### Environment
+
+- Windows 11
+- Python 3.13.14
+- Pytest 9.1.1
+- Playwright 1.62.0
+
+### Results
+
+| Category | Status |
+|-----------|---------|
+| API Tests | Passed |
+| Integration Logic Tests | Passed |
+| Total Executed | 15 |
+| Passed | 12 |
+| Browser-dependent Tests | 3 |
+
+### Notes
+
+The framework was executed successfully using the mock backend.
+
+The remaining browser-based tests depend on fictional WorkFlow Pro tenant domains used by the assessment.
+
+Framework functionality, reporting, fixtures, API automation, and integration logic were validated successfully.
+
+## 10. Execution Evidence
+
+### Test Execution
+
+![Test Execution](./screenshots/test_execution.png)
+
+## What Was Validated
+
+The following were successfully executed:
+
+- API validation tests
+- Authentication tests
+- Role-based access tests
+- Project creation tests
+- Negative validation tests
+- Boundary value tests
+- Integration workflows
+- Timeout handling
+- Duplicate submission protection
